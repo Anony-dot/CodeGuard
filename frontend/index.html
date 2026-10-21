@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeGuard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>CodeGuard</h1>
+      <p>Paste or upload Python code and find security and quality issues. Your code is analysed, never executed.</p>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="panel" aria-labelledby="code-title">
+      <div class="panel-head">
+        <h2 id="code-title">Your code</h2>
+        <div class="actions">
+          <button id="btn-sample" class="ghost" type="button">Load sample</button>
+          <label class="ghost button" for="file">Upload .py</label>
+          <input id="file" type="file" accept=".py,text/x-python" hidden>
+          <button id="btn-clear" class="ghost" type="button">Clear</button>
+        </div>
+      </div>
+      <textarea id="code" spellcheck="false" aria-label="Python code to scan"
+                placeholder="Paste Python code here, then press Scan (Ctrl+Enter)"></textarea>
+      <div class="panel-foot">
+        <span id="meta" class="muted">0 lines</span>
+        <button id="btn-scan" class="primary" type="button">Scan code</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="results-title">
+      <div class="panel-head">
+        <h2 id="results-title">Results</h2>
+        <label class="filter">Show
+          <select id="filter">
+            <option value="1">All issues</option>
+            <option value="2">Medium and high</option>
+            <option value="3">High only</option>
+          </select>
+        </label>
+      </div>
+      <div id="summary" class="summary" hidden></div>
+      <div id="results" class="results" aria-live="polite">
+        <p class="empty">Paste some code and press <strong>Scan code</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap muted">CodeGuard &middot; BCA mini project &middot; <a href="/docs">API docs</a></footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
